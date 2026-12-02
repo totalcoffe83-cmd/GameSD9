@@ -16,23 +16,29 @@
     .screen.active { display: flex; flex-direction: column; }
 
     /* Kontrol Pojok Kanan Atas */
-    .global-controls { position: fixed; top: 12px; right: 14px; z-index: 90; display: flex; gap: 8px; }
+    .global-controls { position: fixed; top: 12px; right: 14px; z-index: 90; display: flex; gap: 7px; flex-wrap: wrap; }
     .util-btn {
       border: 2px solid #cbd5e1; background: rgba(255,255,255,0.96); color: var(--ink);
-      font-weight: 800; font-size: 0.86rem; padding: 8px 12px; border-radius: 999px;
+      font-weight: 800; font-size: 0.84rem; padding: 8px 12px; border-radius: 999px;
       cursor: pointer; box-shadow: 0 3px 0 #cbd5e1;
     }
     .util-btn.tts-on { background: #16a34a; color: #fff; border-color: #15803d; box-shadow: 0 3px 0 #15803d; }
     .util-btn.cloud-btn { background: #0284c7; color: #fff; border-color: #0369a1; box-shadow: 0 3px 0 #0369a1; }
+    .util-btn.cam-btn { background: #fef08a; color: #0f172a; border-color: #eab308; box-shadow: 0 3px 0 #ca8a04; }
 
     /* Badge Developer Kecil di Sudut Kanan Bawah */
     .dev-badge {
       position: fixed; bottom: 8px; right: 10px; z-index: 80; pointer-events: none;
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 10px;
-      background: rgba(15,23,42,0.86); color: #f8fafc; border: 1.5px solid rgba(255,255,255,0.25);
-      font-size: 0.65rem; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 12px;
+      background: rgba(15,23,42,0.92); color: #f8fafc; border: 1.5px solid rgba(255,255,255,0.3);
+      font-size: 0.68rem; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
     }
-    .dev-badge .brand { color: #fde047; }
+    .dev-logo-slot {
+      width: 24px; height: 24px; border-radius: 7px; background: #fff;
+      display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+    }
+    .dev-logo-slot img { width: 100%; height: 100%; object-fit: contain; padding: 1px; }
+    .dev-badge .brand { color: #fde047; letter-spacing: 0.3px; }
 
     /* Toast */
     .toast-wrap { position: fixed; top: 62px; left: 50%; transform: translateX(-50%); z-index: 200; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
@@ -40,13 +46,16 @@
     .toast.ok { background: #15803d; } .toast.warn { background: #b45309; }
 
     /* Beranda */
-    #screen-home { padding: 14px 22px 42px; overflow-y: auto; gap: 12px; }
-    .home-header { display: flex; align-items: center; gap: 14px; padding-right: 360px; }
+    #screen-home { padding: 14px 22px 44px; overflow-y: auto; gap: 12px; }
+    .home-header { display: flex; align-items: center; gap: 14px; padding-right: 430px; }
     .school-logo {
-      width: 60px; height: 60px; border-radius: 16px; background: #fff; flex-shrink: 0;
+      width: 64px; height: 64px; border-radius: 18px; background: #fff; flex-shrink: 0; overflow: hidden;
       display: flex; align-items: center; justify-content: center; border: 3px solid #0284c7; box-shadow: 0 5px 0 #0284c7;
+      position: relative;
     }
-    .home-header h1 { font-size: clamp(1.25rem, 2.3vw, 1.9rem); font-weight: 900; color: #0c4a6e; }
+    .school-logo img { width: 100%; height: 100%; object-fit: contain; padding: 3px; position: relative; z-index: 2; }
+    .school-logo svg { position: relative; z-index: 1; }
+    .home-header h1 { font-size: clamp(1.2rem, 2.2vw, 1.85rem); font-weight: 900; color: #0c4a6e; }
     .cam-pill {
       display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 4px 12px;
       border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b;
@@ -96,9 +105,10 @@
 
     /* Layar Permainan */
     #screen-game { background: #0f172a; overflow: hidden; }
-    #cam-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); z-index: 1; }
+    #cam-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    #cam-video.mirrored { transform: scaleX(-1); }
     #motion-canvas { display: none; }
-    .game-hud { position: relative; z-index: 20; display: flex; align-items: center; flex-wrap: wrap; gap: 9px; padding: 12px 395px 6px 16px; }
+    .game-hud { position: relative; z-index: 20; display: flex; align-items: center; flex-wrap: wrap; gap: 9px; padding: 12px 435px 6px 16px; }
     .hud-chip {
       background: rgba(15,23,42,0.86); color: #fff; border: 2px solid rgba(255,255,255,0.3);
       padding: 7px 14px; border-radius: 999px; font-weight: 900; font-size: 0.92rem;
@@ -176,30 +186,47 @@
     .match-team.winner { background: #dcfce7; color: #166534; border: 1.5px solid #16a34a; }
     .big-clock { font-size: 4.2rem; font-weight: 900; text-align: center; color: #0c4a6e; }
     .ice-card { background: #f0fdf4; border: 3px solid #16a34a; border-radius: 18px; padding: 22px; text-align: center; font-size: 1.3rem; font-weight: 900; color: #166534; }
-    @media (max-width: 960px) { .home-grid { grid-template-columns: 1fr; } .menu-grid { grid-template-columns: repeat(3, 1fr); } }
+    .cam-preview-box { width: 100%; max-height: 220px; border-radius: 14px; overflow: hidden; background: #0f172a; border: 2px solid #cbd5e1; display: flex; align-items: center; justify-content: center; }
+    .cam-preview-box video { width: 100%; max-height: 220px; object-fit: contain; }
+    @media (max-width: 960px) { .home-grid { grid-template-columns: 1fr; } .menu-grid { grid-template-columns: repeat(3, 1fr); } .home-header { padding-right: 0; } }
   </style>
 </head>
 <body>
 
   <div class="global-controls">
+    <button class="util-btn cam-btn" id="btn-open-cam">📷 Kamera</button>
     <button class="util-btn cloud-btn" id="btn-open-cloud">☁️ Drive/Sheets</button>
     <button class="util-btn tts-on" id="btn-tts">🗣️ Baca Soal: ON</button>
     <button class="util-btn" id="btn-mute">🔊</button>
     <button class="util-btn" id="btn-fullscreen">⛶ Layar Penuh</button>
   </div>
   <div class="toast-wrap" id="toast-wrap"></div>
-  <div class="dev-badge"><span>DEV BY</span><span class="brand">TOTAL Coffee &amp; Drink</span></div>
+
+  <!-- Badge Developer Kecil di Sudut Kanan Bawah -->
+  <div class="dev-badge">
+    <span class="dev-logo-slot">
+      <img src="./logo-total.png" alt="Logo TOTAL Coffee & Drink" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+      <svg viewBox="0 0 28 28" width="20" height="20" aria-hidden="true">
+        <circle cx="14" cy="14" r="12" fill="#14532d"/>
+        <ellipse cx="14" cy="14" rx="5" ry="8" fill="#fde047" transform="rotate(-20 14 14)"/>
+        <path d="M11 8 Q15 14 12 20" stroke="#14532d" stroke-width="2" fill="none"/>
+      </svg>
+    </span>
+    <span>DEV BY</span><span class="brand">TOTAL Coffee &amp; Drink</span>
+  </div>
 
   <!-- 1. BERANDA -->
   <section class="screen active" id="screen-home">
     <div class="home-header">
       <div class="school-logo" title="UPT SDN 9 BANTIMURUNG">
-        <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
-          <circle cx="32" cy="32" r="30" fill="#fef08a" stroke="#0284c7" stroke-width="3"/>
-          <path d="M10 40 L26 20 L38 33 L46 24 L54 40 Z" fill="#16a34a"/>
-          <circle cx="32" cy="15" r="5" fill="#f59e0b"/>
-          <rect x="20" y="38" width="24" height="10" rx="2" fill="#fff" stroke="#0284c7" stroke-width="2"/>
-          <text x="32" y="57" text-anchor="middle" font-size="8" font-weight="900" fill="#0f172a">SDN 9</text>
+        <img src="./logo-sdn9.png" alt="Logo UPT SDN 9 Bantimurung" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" />
+        <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#fef08a" stroke="#0284c7" stroke-width="3"/>
+          <path d="M9 41 L25 21 L37 34 L45 25 L55 41 Z" fill="#16a34a"/>
+          <circle cx="32" cy="14" r="5" fill="#f59e0b"/>
+          <rect x="18" y="38" width="28" height="11" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+          <text x="32" y="46.5" text-anchor="middle" font-size="7.5" font-weight="900" fill="#0c4a6e">SDN 9/25</text>
+          <text x="32" y="58" text-anchor="middle" font-size="6.5" font-weight="900" fill="#0f172a">BANTIMURUNG</text>
         </svg>
       </div>
       <div>
@@ -262,7 +289,7 @@
 
   <!-- 2. LAYAR PERMAINAN -->
   <section class="screen" id="screen-game">
-    <video id="cam-video" autoplay playsinline muted></video>
+    <video id="cam-video" class="mirrored" autoplay playsinline muted></video>
     <canvas id="motion-canvas" width="160" height="90"></canvas>
     <div class="game-hud">
       <button class="hud-chip exit" id="btn-exit-game">⬅️ Keluar</button>
@@ -310,7 +337,42 @@
     </div>
   </section>
 
-  <!-- MODALS -->
+  <!-- MODAL PENGATURAN KAMERA -->
+  <div class="modal-backdrop" id="modal-cam"><div class="modal-box" style="width:min(94%,620px);">
+    <div class="modal-head"><h3>📷 Pengaturan Kamera PID</h3><button class="modal-close" data-close="modal-cam">Tutup</button></div>
+    <div class="modal-body">
+      <div class="field-box">
+        <label for="sel-cam-device">Pilih Kamera / Webcam PID</label>
+        <select id="sel-cam-device"><option value="">Kamera Bawaan / Otomatis</option></select>
+      </div>
+      <div class="config-row">
+        <div class="field-box">
+          <label for="sel-cam-sens">Sensitivitas Gerak</label>
+          <select id="sel-cam-sens">
+            <option value="18">Tinggi (Gerakan Ringan)</option>
+            <option value="28" selected>Normal (Disarankan)</option>
+            <option value="42">Rendah (Hanya Gerak Jelas)</option>
+          </select>
+        </div>
+        <div class="field-box">
+          <label for="chk-cam-mirror">Mode Cermin</label>
+          <select id="chk-cam-mirror">
+            <option value="1" selected>Aktif (Cermin seperti kaca)</option>
+            <option value="0">Nonaktif (Normal)</option>
+          </select>
+        </div>
+      </div>
+      <div class="cam-preview-box">
+        <video id="cam-modal-preview" autoplay playsinline muted></video>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-sm green" id="btn-apply-cam">▶️ Aktifkan Kamera Terpilih</button>
+        <button class="btn-sm gray" id="btn-stop-cam">⏹️ Matikan Kamera (Mode Sentuh)</button>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- MODALS LAINNYA -->
   <div class="modal-backdrop" id="modal-cloud"><div class="modal-box">
     <div class="modal-head"><h3>☁️ Koneksi Database Google Sheets &amp; Drive</h3><button class="modal-close" data-close="modal-cloud">Tutup</button></div>
     <div class="modal-body">
@@ -318,7 +380,6 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn-sm green" id="btn-save-sync">💾 Simpan &amp; Sinkronkan</button>
         <button class="btn-sm purple" id="btn-backup-drive">📁 Backup ke Drive</button>
-        <button class="btn-sm gray" id="btn-retry-cam">📷 Refresh Kamera PID</button>
       </div>
       <div id="cloud-status-box" style="padding:12px;border-radius:12px;background:#f8fafc;border:2px solid #cbd5e1;font-weight:700;font-size:0.88rem;">Status: Mode Offline (Isi URL /exec untuk sinkron ke Google Sheets).</div>
     </div>
@@ -370,7 +431,7 @@
     <div class="modal-head"><h3>🏆 Papan Kompetisi Otomatis Hingga Final</h3><button class="modal-close" data-close="modal-tournament">Tutup</button></div>
     <div class="modal-body">
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input type="text" id="tr-new-name" placeholder="Nama kelompok baru..." style="padding:8px 12px;border-radius:10px;border:2px solid #cbd5e1;font-weight:700;" />
+        <input type="text" id="tr-new-name" placeholder="Nama kelompok baru..." style="flex:1;min-width:200px;padding:8px 12px;border-radius:10px;border:2px solid #cbd5e1;font-weight:700;" />
         <button class="btn-sm green" id="btn-tr-add">➕ Tambah Kelompok</button>
         <button class="btn-sm purple" id="btn-tr-shuffle">🔀 Acak &amp; Buat Bagan</button>
       </div>
@@ -405,16 +466,19 @@
   <script>
     (function () {
       'use strict';
-      const DEFAULT_GAS_URL = ''; // Opsional: tempel URL /exec Google Apps Script Anda di sini
+      const DEFAULT_GAS_URL = '';
 
       const state = {
         gasUrl: localStorage.getItem('sdn9_gas_url') || DEFAULT_GAS_URL,
+        camDeviceId: localStorage.getItem('sdn9_cam_id') || '',
+        camSens: Number(localStorage.getItem('sdn9_cam_sens') || 28),
+        camMirror: localStorage.getItem('sdn9_cam_mirror') !== '0',
         subject: 'matematika', grade: 1, qCount: 10, qTime: 15, mode: 'solo', ttsOn: true, muted: false,
         cloudSoal: JSON.parse(localStorage.getItem('sdn9_cloud_soal') || '[]'),
         cloudScores: JSON.parse(localStorage.getItem('sdn9_cloud_scores') || '[]'),
         cloudStudents: JSON.parse(localStorage.getItem('sdn9_cloud_students') || '[]'),
         questions: [], qIndex: 0, score: 0, correctCount: 0, timeLeft: 15, timerId: null, locked: false,
-        camActive: false, prevFrame: null, holdLeft: 0, holdRight: 0, motionLoopId: null,
+        camActive: false, camStream: null, prevFrame: null, holdLeft: 0, holdRight: 0, motionLoopId: null,
         trTeams: ['Kelompok A', 'Kelompok B', 'Kelompok C', 'Kelompok D'], trRounds: [], activeMatch: null,
         ctSec: 300, ctId: null
       };
@@ -525,18 +589,71 @@
         return [...sheetQ, ...off].slice(0, state.qCount);
       }
 
-      /* Kamera & Deteksi Gerak */
+      /* Kamera & Pengaturan Kamera */
+      function applyMirrorStyle() {
+        $('cam-video').classList.toggle('mirrored', state.camMirror);
+        $('cam-modal-preview').style.transform = state.camMirror ? 'scaleX(-1)' : 'none';
+      }
+
+      async function refreshCameraList() {
+        const sel = $('sel-cam-device');
+        if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+        try {
+          const devs = await navigator.mediaDevices.enumerateDevices();
+          const cams = devs.filter(d => d.kind === 'videoinput');
+          sel.innerHTML = '<option value="">Kamera Bawaan / Otomatis</option>';
+          cams.forEach((c, idx) => {
+            const opt = new Option(c.label || `Kamera PID ${idx + 1}`, c.deviceId, c.deviceId === state.camDeviceId, c.deviceId === state.camDeviceId);
+            sel.add(opt);
+          });
+        } catch (_) {}
+      }
+
+      function stopCamera() {
+        if (state.camStream) {
+          state.camStream.getTracks().forEach(t => t.stop());
+          state.camStream = null;
+        }
+        state.camActive = false;
+        $('cam-video').srcObject = null;
+        $('cam-modal-preview').srcObject = null;
+        $('cam-status-pill').textContent = '🖐️ Mode Sentuh PID (Kamera Mati)';
+        $('cam-status-pill').classList.remove('active');
+      }
+
       async function startCamera(isAuto = false) {
         const pill = $('cam-status-pill');
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { pill.textContent = '🖐️ Mode Sentuh PID Aktif'; return; }
-        for (const c of [{ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }, { video: { width: { ideal: 640 }, height: { ideal: 480 } }, audio: false }, { video: true, audio: false }]) {
+        applyMirrorStyle();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          pill.textContent = '🖐️ Mode Sentuh PID Aktif';
+          return;
+        }
+        if (state.camStream) {
+          state.camStream.getTracks().forEach(t => t.stop());
+        }
+        const devConstraint = state.camDeviceId ? { deviceId: { exact: state.camDeviceId } } : { facingMode: 'user' };
+        const attempts = [
+          { video: { ...devConstraint, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+          { video: { ...devConstraint }, audio: false },
+          { video: true, audio: false }
+        ];
+        for (const c of attempts) {
           try {
             const st = await navigator.mediaDevices.getUserMedia(c);
-            $('cam-video').srcObject = st; await $('cam-video').play().catch(() => {});
-            state.camActive = true; pill.textContent = '✅ Kamera PID Aktif (Cermin)'; pill.classList.add('active'); return;
+            state.camStream = st;
+            $('cam-video').srcObject = st;
+            $('cam-modal-preview').srcObject = st;
+            await $('cam-video').play().catch(() => {});
+            await $('cam-modal-preview').play().catch(() => {});
+            state.camActive = true;
+            pill.textContent = state.camMirror ? '✅ Kamera PID Aktif (Cermin)' : '✅ Kamera PID Aktif';
+            pill.classList.add('active');
+            await refreshCameraList();
+            return;
           } catch (_) {}
         }
-        state.camActive = false; pill.textContent = '🖐️ Mode Sentuh PID (Kamera belum diizinkan)';
+        state.camActive = false;
+        pill.textContent = '🖐️ Mode Sentuh PID (Kamera belum diizinkan)';
         if (!isAuto) showToast('Izinkan akses kamera di ikon gembok address bar browser.', 'warn');
       }
 
@@ -547,7 +664,10 @@
         state.motionLoopId = setInterval(() => {
           if (!state.camActive || state.locked || v.readyState < 2) return;
           const w = cv.width, h = cv.height;
-          ctx.save(); ctx.scale(-1, 1); ctx.drawImage(v, -w, 0, w, h); ctx.restore();
+          ctx.save();
+          if (state.camMirror) { ctx.scale(-1, 1); ctx.drawImage(v, -w, 0, w, h); }
+          else { ctx.drawImage(v, 0, 0, w, h); }
+          ctx.restore();
           const f = ctx.getImageData(0, 0, w, h).data;
           if (state.prevFrame) {
             let dL = 0, dR = 0;
@@ -557,7 +677,7 @@
                 if (x < w * 0.44) dL++; else if (x > w * 0.56) dR++;
               }
             }
-            const aL = dL > 28, aR = dR > 28;
+            const aL = dL > state.camSens, aR = dR > state.camSens;
             $('zone-left').classList.toggle('active-detect', aL); $('zone-right').classList.toggle('active-detect', aR);
             state.holdLeft = aL ? Math.min(100, state.holdLeft + 10) : Math.max(0, state.holdLeft - 6);
             state.holdRight = aR ? Math.min(100, state.holdRight + 10) : Math.max(0, state.holdRight - 6);
@@ -646,13 +766,27 @@
       }
 
       /* Turnamen */
+      function addTournamentTeam() {
+        const inp = $('tr-new-name');
+        const n = inp.value.trim();
+        if (!n) {
+          showToast('Ketik nama kelompok terlebih dahulu!', 'warn');
+          inp.focus();
+          return;
+        }
+        state.trTeams.push(n);
+        inp.value = '';
+        buildBracket(false);
+        showToast(`✅ "${n}" ditambahkan ke papan kompetisi!`, 'ok');
+      }
+
       function buildBracket(shuffle = false) {
         if (shuffle) state.trTeams.sort(() => Math.random() - 0.5);
         const chips = $('tr-team-chips'); chips.innerHTML = '';
         state.trTeams.forEach((n, idx) => {
           const sp = document.createElement('span');
-          sp.style.cssText = 'display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;padding:5px 10px;border-radius:999px;font-weight:800;font-size:0.84rem;';
-          sp.innerHTML = `${n} <button style="border:none;background:#ef4444;color:#fff;border-radius:50%;width:19px;height:19px;cursor:pointer;font-weight:900;">×</button>`;
+          sp.style.cssText = 'display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;padding:5px 10px;border-radius:999px;font-weight:800;font-size:0.84rem;border:1.5px solid #cbd5e1;';
+          sp.innerHTML = `${n} <button type="button" style="border:none;background:#ef4444;color:#fff;border-radius:50%;width:19px;height:19px;cursor:pointer;font-weight:900;">×</button>`;
           sp.querySelector('button').onclick = () => { if (state.trTeams.length <= 2) return showToast('Minimal 2 kelompok!', 'warn'); state.trTeams.splice(idx, 1); buildBracket(false); };
           chips.appendChild(sp);
         });
@@ -687,9 +821,9 @@
             const c = document.createElement('div'); c.className = 'match-card';
             const ok = m.t1 !== 'Menunggu...' && m.t2 !== 'Menunggu...' && m.t1 !== 'BYE' && m.t2 !== 'BYE';
             c.innerHTML = `
-              <div class="match-team ${m.winner === m.t1 ? 'winner' : ''}"><span>${m.t1}</span>${ok ? '<button class="btn-sm green" style="padding:3px 8px;font-size:0.74rem;" data-w="1">Menang</button>' : ''}</div>
-              <div class="match-team ${m.winner === m.t2 ? 'winner' : ''}"><span>${m.t2}</span>${ok ? '<button class="btn-sm green" style="padding:3px 8px;font-size:0.74rem;" data-w="2">Menang</button>' : ''}</div>
-              ${ok ? '<button class="btn-sm purple" style="width:100%;font-size:0.78rem;" data-p="1">🎮 Mainkan Laga</button>' : ''}`;
+              <div class="match-team ${m.winner === m.t1 ? 'winner' : ''}"><span>${m.t1}</span>${ok ? '<button type="button" class="btn-sm green" style="padding:3px 8px;font-size:0.74rem;" data-w="1">Menang</button>' : ''}</div>
+              <div class="match-team ${m.winner === m.t2 ? 'winner' : ''}"><span>${m.t2}</span>${ok ? '<button type="button" class="btn-sm green" style="padding:3px 8px;font-size:0.74rem;" data-w="2">Menang</button>' : ''}</div>
+              ${ok ? '<button type="button" class="btn-sm purple" style="width:100%;font-size:0.78rem;" data-p="1">🎮 Mainkan Laga</button>' : ''}`;
             c.querySelectorAll('[data-w]').forEach(b => b.onclick = async () => {
               m.winner = b.dataset.w === '1' ? m.t1 : m.t2; propagateWinners(); renderBracket();
               if (isFinal) { SoundFX.win(); showToast(`🏆 JUARA FINAL: ${m.winner}!`, 'ok'); if (state.gasUrl) await postToCloud({ action: 'simpan_turnamen', kelas: state.grade, mapel: state.subject, juara1: m.winner, runnerUp: m.winner === m.t1 ? m.t2 : m.t1, jumlahKelompok: state.trTeams.length }); }
@@ -704,7 +838,7 @@
       /* Render Tabel */
       function renderCloudSoalList() {
         $('cq-count').textContent = state.cloudSoal.length;
-        $('cq-list-wrap').innerHTML = state.cloudSoal.map(s => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px;border-bottom:1px solid #e2e8f0;font-size:0.84rem;"><div><strong>[Kls ${s.Kelas} • ${s.Mapel}]</strong> ${s.Pertanyaan}</div><button class="btn-sm red" style="padding:3px 8px;font-size:0.74rem;" data-ds="${s.ID}">Hapus</button></div>`).join('') || '<div style="color:#64748b;font-size:0.86rem;">Belum ada soal custom.</div>';
+        $('cq-list-wrap').innerHTML = state.cloudSoal.map(s => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px;border-bottom:1px solid #e2e8f0;font-size:0.84rem;"><div><strong>[Kls ${s.Kelas} • ${s.Mapel}]</strong> ${s.Pertanyaan}</div><button type="button" class="btn-sm red" style="padding:3px 8px;font-size:0.74rem;" data-ds="${s.ID}">Hapus</button></div>`).join('') || '<div style="color:#64748b;font-size:0.86rem;">Belum ada soal custom.</div>';
         $('cq-list-wrap').querySelectorAll('[data-ds]').forEach(b => b.onclick = async () => {
           state.cloudSoal = state.cloudSoal.filter(x => String(x.ID) !== String(b.dataset.ds));
           localStorage.setItem('sdn9_cloud_soal', JSON.stringify(state.cloudSoal)); renderCloudSoalList();
@@ -715,7 +849,7 @@
         $('scores-tbody').innerHTML = state.cloudScores.slice(0, 50).map(r => `<tr><td>${r.Waktu||'-'}</td><td><strong>${r.Nama_Pemain||'-'}</strong></td><td>${r.Kelas||'-'}</td><td>${r.Mapel||'-'}</td><td><strong>${r.Skor||0}</strong></td><td>${r.Benar||0}/${r.Total_Soal||0}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:#64748b;">Belum ada rekap nilai.</td></tr>';
       }
       function renderStudentsTable() {
-        $('students-tbody').innerHTML = state.cloudStudents.map(s => `<tr><td><strong>${s.Nama_Siswa}</strong></td><td>Kls ${s.Kelas}</td><td>⭐ ${s.Bintang||0}</td><td>${s.Status||'Aktif'}</td><td style="display:flex;gap:4px;"><button class="btn-sm green" style="padding:4px 8px;font-size:0.74rem;" data-st="${s.ID}">+1⭐</button><button class="btn-sm gray" style="padding:4px 8px;font-size:0.74rem;" data-gg="${s.ID}">Gugur/Aktif</button><button class="btn-sm red" style="padding:4px 8px;font-size:0.74rem;" data-dl="${s.ID}">×</button></td></tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada data siswa.</td></tr>';
+        $('students-tbody').innerHTML = state.cloudStudents.map(s => `<tr><td><strong>${s.Nama_Siswa}</strong></td><td>Kls ${s.Kelas}</td><td>⭐ ${s.Bintang||0}</td><td>${s.Status||'Aktif'}</td><td style="display:flex;gap:4px;"><button type="button" class="btn-sm green" style="padding:4px 8px;font-size:0.74rem;" data-st="${s.ID}">+1⭐</button><button type="button" class="btn-sm gray" style="padding:4px 8px;font-size:0.74rem;" data-gg="${s.ID}">Gugur/Aktif</button><button type="button" class="btn-sm red" style="padding:4px 8px;font-size:0.74rem;" data-dl="${s.ID}">×</button></td></tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:#64748b;">Belum ada data siswa.</td></tr>';
         $('students-tbody').querySelectorAll('[data-st]').forEach(b => b.onclick = async () => { const s = state.cloudStudents.find(x => String(x.ID) === b.dataset.st); if (!s) return; s.Bintang = (Number(s.Bintang)||0)+1; localStorage.setItem('sdn9_cloud_students', JSON.stringify(state.cloudStudents)); renderStudentsTable(); SoundFX.ok(); if (state.gasUrl) await postToCloud({ action: 'update_siswa', id: s.ID, bintang: s.Bintang, status: s.Status }); });
         $('students-tbody').querySelectorAll('[data-gg]').forEach(b => b.onclick = async () => { const s = state.cloudStudents.find(x => String(x.ID) === b.dataset.gg); if (!s) return; s.Status = s.Status === 'Gugur' ? 'Aktif' : 'Gugur'; localStorage.setItem('sdn9_cloud_students', JSON.stringify(state.cloudStudents)); renderStudentsTable(); if (state.gasUrl) await postToCloud({ action: 'update_siswa', id: s.ID, bintang: s.Bintang, status: s.Status }); });
         $('students-tbody').querySelectorAll('[data-dl]').forEach(b => b.onclick = async () => { state.cloudStudents = state.cloudStudents.filter(x => String(x.ID) !== b.dataset.dl); localStorage.setItem('sdn9_cloud_students', JSON.stringify(state.cloudStudents)); renderStudentsTable(); if (state.gasUrl) await postToCloud({ action: 'hapus_siswa', id: b.dataset.dl }); });
@@ -726,6 +860,10 @@
       const iceList = ['🦋 Sayap Kupu-Kupu Bantimurung: Rentangkan tangan dan kepakkan 10 kali sambil tersenyum!', '👏 Tepuk Semangat: Tepuk 3x sambil teriak "SDN 9 BANTIMURUNG HEBAT!"', '🤝 Salam Sipakatau: Beri senyum dan salam hormat ke teman di kiri dan kananmu!', '🧘 Tarik Napas Dalam: Tarik napas 4 detik, tahan 2 detik, hembuskan pelan 4 detik (3x).', '🤸 Lompat Fokus: Lompat 3 kali di tempat lalu pegang telinga kanan dengan tangan kiri!'];
 
       function init() {
+        $('sel-cam-sens').value = String(state.camSens);
+        $('chk-cam-mirror').value = state.camMirror ? '1' : '0';
+        applyMirrorStyle();
+
         for (let v = 5; v <= 100; v += 5) { $('sel-qcount').add(new Option(v + ' Soal', v, v === 10, v === 10)); $('sel-timer').add(new Option(v + ' Detik', v, v === 15, v === 15)); }
         $('sel-qcount').onchange = e => state.qCount = Number(e.target.value);
         $('sel-timer').onchange = e => state.qTime = Number(e.target.value);
@@ -748,6 +886,19 @@
         $('btn-fullscreen').onclick = async () => { try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); } catch (_) {} };
 
         document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $(b.dataset.close).classList.remove('open'));
+        $('btn-open-cam').onclick = async () => { await refreshCameraList(); if (state.camStream) $('cam-modal-preview').srcObject = state.camStream; $('modal-cam').classList.add('open'); };
+        $('btn-apply-cam').onclick = async () => {
+          state.camDeviceId = $('sel-cam-device').value;
+          state.camSens = Number($('sel-cam-sens').value);
+          state.camMirror = $('chk-cam-mirror').value === '1';
+          localStorage.setItem('sdn9_cam_id', state.camDeviceId);
+          localStorage.setItem('sdn9_cam_sens', String(state.camSens));
+          localStorage.setItem('sdn9_cam_mirror', state.camMirror ? '1' : '0');
+          await startCamera(false);
+          showToast('✅ Pengaturan kamera diterapkan!', 'ok');
+        };
+        $('btn-stop-cam').onclick = () => { stopCamera(); showToast('🖐️ Kamera dimatikan (Mode Sentuh aktif).', 'warn'); };
+
         $('btn-open-cloud').onclick = () => { $('inp-gas-url').value = state.gasUrl; $('modal-cloud').classList.add('open'); };
         $('btn-open-addq').onclick = () => { renderCloudSoalList(); $('modal-addq').classList.add('open'); };
         $('btn-open-scores').onclick = () => { renderScoresTable(); $('modal-scores').classList.add('open'); };
@@ -758,7 +909,6 @@
 
         $('btn-save-sync').onclick = () => { state.gasUrl = $('inp-gas-url').value.trim(); localStorage.setItem('sdn9_gas_url', state.gasUrl); syncFromCloud(false); };
         $('btn-backup-drive').onclick = async () => { if (!state.gasUrl) return showToast('Isi URL /exec dulu!', 'warn'); const r = await postToCloud({ action: 'backup_drive' }); showToast(r.status === 'ok' ? '✅ ' + r.message : 'Gagal backup', r.status === 'ok' ? 'ok' : 'warn'); };
-        $('btn-retry-cam').onclick = () => startCamera(false);
         $('btn-refresh-scores').onclick = () => syncFromCloud(false);
         $('btn-export-csv').onclick = () => {
           const rows = [['Waktu', 'Nama', 'Kelas', 'Mapel', 'Skor', 'Benar', 'Total'], ...state.cloudScores.map(r => [r.Waktu, r.Nama_Pemain, r.Kelas, r.Mapel, r.Skor, r.Benar, r.Total_Soal])];
@@ -781,7 +931,12 @@
           if (state.gasUrl) { const res = await postToCloud({ action: 'tambah_siswa', nama, kelas: it.Kelas, bintang: 0, status: 'Aktif' }); if (res.status === 'ok') it.ID = res.id; }
           showToast('✅ Siswa ditambahkan!', 'ok');
         };
-        $('btn-tr-add').onclick = () => { const n = $('tr-new-name').value.trim(); if (!n) return; state.trTeams.push(n); $('tr-new-name').value = ''; buildBracket(false); };
+
+        // Turnamen: klik "+ Tambah Kelompok" atau tekan Enter di input
+        $('btn-tr-add').onclick = addTournamentTeam;
+        $('tr-new-name').addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); addTournamentTeam(); }
+        });
         $('btn-tr-shuffle').onclick = () => buildBracket(true);
 
         document.querySelectorAll('[data-ct]').forEach(b => b.onclick = () => { clearInterval(state.ctId); state.ctId = null; state.ctSec = Number(b.dataset.ct); renderClock(); });
